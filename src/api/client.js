@@ -1,6 +1,6 @@
 
 
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const BASE_URL = import.meta.env.VITE_API_URL || "https://seatselectbackend.onrender.com/api";
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -17,13 +17,13 @@ async function request(path, options = {}) {
   return data;
 }
 
-// ── Seats API ─────────────────────────────────────────────────────────────────
+// Seats API 
 export const seatsApi = {
   /** Fetch all seats, optional eventId filter */
   getAll: (eventId) =>
     request(`/seats${eventId ? `?eventId=${eventId}` : ""}`),
 
-  /** Fetch a single seat */
+
   getById: (id) => request(`/seats/${id}`),
 };
 
